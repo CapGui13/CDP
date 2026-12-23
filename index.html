@@ -398,7 +398,7 @@ main{display:grid;gap:18px}.panel+.panel{margin-top:0}.panel-inner{padding:19px 
 <h3>Normalisation de la séance</h3><div class="fields"><label>Chemin du tableau de paires<input id="listPath" placeholder="items (vide = tableau racine)"></label><label>Chemin du total<input id="totalPath" placeholder="total"></label></div><label>Mapping JSON<textarea id="mapping" spellcheck="false"></textarea></label><div class="actions"><button id="preview">Tester le mapping</button><button class="primary" id="importAll">Récupérer toutes les pages et importer</button></div><pre id="previewOutput">Aucun aperçu.</pre><p class="muted">L'import complet exige la validation du schéma et du total FFB. Les données existantes sont conservées en cas d'erreur.</p></details></div>
 </div></section>
 <section id="storagePanel" class="panel" hidden><div class="panel-head"><div><h2>Sauvegarde</h2><p class="panel-subtitle">Sauvegarde automatique après chaque collecte FFB</p></div></div><div class="panel-inner"><p id="savedInfo" class="muted" role="status">Aucune collecte sauvegardée.</p><div class="fields"><label>Données sauvegardées<select id="savedView" class="input"><option value="">Classement validé</option></select></label></div><div class="actions"><button id="save" class="secondary">Exporter toutes les données</button><button id="publishExport" class="secondary">Préparer le classement public</button><button id="publishDirect" class="primary" type="button">Publier le classement</button><label>Restaurer un fichier JSON <input id="restore" type="file" accept=".json,application/json"></label></div></div></section>
-</main><dialog id="loginDialog"><div class="modal-head"><h2>Connexion FFB</h2><button class="modal-close" id="closeLogin" aria-label="Fermer">×</button></div><form class="ffb-login-form" id="loginForm"><label>Clé API Firebase FFB<input id="ffbClientKey" type="password" autocomplete="off" spellcheck="false" required></label><p class="muted">Configuration FFB à renseigner une seule fois sur ce navigateur. Ce n’est ni le token GitHub ni le mot de passe FFB.</p><label>Adresse e-mail FFB<input type="email" id="email" autocomplete="username" required></label><label>Mot de passe<input type="password" id="password" autocomplete="current-password" required></label><div class="actions"><button class="primary" id="connect" type="submit">Se connecter</button></div></form><p id="loginStatus" class="muted" role="status"></p></dialog><dialog id="raceDialog" aria-labelledby="raceTitle"><div class="modal-head"><h2 id="raceTitle"></h2><button id="raceClose" class="modal-close" type="button" aria-label="Fermer">×</button></div><div id="raceDetails" class="pair-details"></div></dialog><dialog id="sportDialog" aria-labelledby="sportTitle"><div class="modal-head"><h2 id="sportTitle"></h2><button id="sportClose" class="modal-close" type="button" aria-label="Fermer">×</button></div><div id="sportDetails" class="pair-details"></div></dialog><dialog id="pairDialog" aria-labelledby="pairTitle"><div class="modal-head"><h2 id="pairTitle">Fiche de la paire</h2><button id="pairClose" class="modal-close" type="button" aria-label="Fermer">×</button></div><div id="pairDetails" class="pair-details"></div></dialog><dialog id="manageDialog"><div class="modal-head"><h2>Activer la gestion</h2><button id="manageCancel" class="modal-close" type="button" aria-label="Fermer">×</button></div><form id="manageForm" class="ffb-login-form"><label>Token GitHub<input id="githubToken" type="password" autocomplete="off" spellcheck="false" required></label><p class="muted">Token limité au dépôt CapGui13/CDP, permission Contents : lecture et écriture. Le token est conservé dans ce navigateur pour retrouver ton accès. Ne l’enregistre que sur un appareil de confiance.</p><div class="actions"><button id="manageForget" class="secondary" type="button">Oublier le token</button><button id="manageSubmit" class="primary" type="submit">Activer</button></div></form><p id="manageStatus" class="muted" role="status"></p></dialog>
+</main><dialog id="loginDialog"><div class="modal-head"><h2>Connexion FFB</h2><button class="modal-close" id="closeLogin" aria-label="Fermer">×</button></div><form class="ffb-login-form" id="loginForm"><label>Clé API Firebase FFB<input id="ffbClientKey" type="password" autocomplete="off" spellcheck="false" required></label><p class="muted">Configuration FFB à renseigner une seule fois sur ce navigateur. Ce n’est ni le token GitHub ni le mot de passe FFB.</p><label>Adresse e-mail FFB<input type="email" id="email" autocomplete="username" required></label><label>Mot de passe<input type="password" id="password" autocomplete="current-password" required></label><div class="actions"><button class="primary" id="connect" type="submit">Se connecter</button></div></form><p id="loginStatus" class="muted" role="status"></p></dialog><dialog id="raceDialog" aria-labelledby="raceTitle"><div class="modal-head"><h2 id="raceTitle"></h2><button id="raceClose" class="modal-close" type="button" aria-label="Fermer">×</button></div><div id="raceDetails" class="pair-details"></div></dialog><dialog id="sportDialog" aria-labelledby="sportTitle"><div class="modal-head"><h2 id="sportTitle"></h2><button id="sportClose" class="modal-close" type="button" aria-label="Fermer">×</button></div><div id="sportDetails" class="pair-details"></div></dialog><dialog id="pairDialog" aria-labelledby="pairTitle"><div class="modal-head"><h2 id="pairTitle">Fiche de la paire</h2><button id="pairClose" class="modal-close" type="button" aria-label="Fermer">×</button></div><div id="pairDetails" class="pair-details"></div></dialog><dialog id="manageDialog"><div class="modal-head"><h2>Activer la gestion</h2><button id="manageCancel" class="modal-close" type="button" aria-label="Fermer">×</button></div><form id="manageForm" class="ffb-login-form"><label>Token GitHub<input id="githubToken" type="password" autocomplete="off" spellcheck="false" required></label><p class="muted">Token limité au dépôt CapGui13/CDP, permission Contents : lecture et écriture. Le token reste en mémoire jusqu’au rechargement de cette page.</p><div class="actions"><button id="manageForget" class="secondary" type="button">Oublier le token</button><button id="manageSubmit" class="primary" type="submit">Activer</button></div></form><p id="manageStatus" class="muted" role="status"></p></dialog>
 <script type="module">
 import {createRaceUI} from "./src/race-ui.mjs?v=season-audit1";
 import {matchesSearch} from "./src/race-tools.mjs?v=season-audit1";
@@ -422,17 +422,18 @@ const ffbSessionKey="cdp-ffb-refresh-v1", ffbEmailKey="cdp-ffb-email-v1";
 function readLocal(key){try{return localStorage.getItem(key)||"";}catch{return "";}}
 function saveLocal(key,value){try{if(value)localStorage.setItem(key,value);else localStorage.removeItem(key);}catch{}}
 function forgetFfbSession(){saveLocal(ffbSessionKey,"");}
-async function restoreFfb(){const key=readFfbConfig(),refresh=readLocal(ffbSessionKey);if(!key||!refresh)return; $("auth").textContent="Reconnexion…";try{api=await makeFfbClient({firebaseApiKey:key,savedRefreshToken:refresh,onSession:t=>saveLocal(ffbSessionKey,t)});$("auth").textContent="Connecté";message("Connexion FFB restaurée.");}catch(e){api=null;$("auth").textContent="Non connecté";if(["INVALID_REFRESH_TOKEN","TOKEN_EXPIRED","USER_DISABLED","USER_NOT_FOUND","INVALID_GRANT"].includes(e.code))forgetFfbSession();message("Reconnexion FFB impossible : "+(e.message||"Erreur"),true);}}
+// No FFB session is restored automatically; login is explicit and RAM-only.
 function readFfbConfig(){try{return localStorage.getItem(ffbConfigKey)||"";}catch{return "";}}
 let publisher=null,warmPublisher=null,publicError="",publishedCache=null,publicLoad=0,unlocking=false;
 const adminTokenKey="cdp-admin-token-v1";
 let savedAdminToken="";
-try{savedAdminToken=localStorage.getItem(adminTokenKey)||"";}catch{}
+// Remove credentials persisted by older versions, without touching saved results.
+forgetFfbSession();saveLocal(adminTokenKey,"");
 let adminVerified=false;
 function rememberAdminToken(token){
  if(warmPublisher&&token!==savedAdminToken){warmPublisher.close();warmPublisher=null;}
  savedAdminToken=token;adminVerified=!!token;
- try{if(token)localStorage.setItem(adminTokenKey,token);else localStorage.removeItem(adminTokenKey);}catch{}
+ saveLocal(adminTokenKey,"");
 }
 function updateAdminButtons(){
  $("manageOpen").hidden=!!publisher||!adminVerified;
@@ -757,7 +758,7 @@ function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{
 $("openLogin").onclick=()=>{if(!publisher)return;$("loginStatus").textContent="";$("ffbClientKey").value=readFfbConfig();$("email").value=readLocal(ffbEmailKey);$("loginDialog").showModal();};
 $("closeLogin").onclick=()=>{if(!busy){$("ffbClientKey").value="";$("loginDialog").close();}};
 $("loginDialog").addEventListener("close",()=>{$("ffbClientKey").value="";});
-$("loginForm").onsubmit=async e=>{e.preventDefault();if(!publisher)return;if(busy)return;busy=true;$("connect").disabled=true;$("loginStatus").textContent="Connexion…";api=null;$("auth").textContent="Non connecté";try{api=await makeFfbClient({email:$("email").value.trim(),password:$("password").value,firebaseApiKey:$("ffbClientKey").value.trim(),onSession:t=>saveLocal(ffbSessionKey,t)});saveLocal(ffbEmailKey,$("email").value.trim());try{localStorage.setItem(ffbConfigKey,$("ffbClientKey").value.trim());}catch{}$("auth").textContent="Connecté";$("ffbClientKey").value="";$("loginDialog").close();message("Connexion FFB réussie.");}catch(e){$("loginStatus").textContent=e.message||"Échec de connexion";}finally{$("password").value="";$("connect").disabled=false;busy=false;}};
+$("loginForm").onsubmit=async e=>{e.preventDefault();if(!publisher)return;if(busy)return;busy=true;$("connect").disabled=true;$("loginStatus").textContent="Connexion…";api=null;$("auth").textContent="Non connecté";try{api=await makeFfbClient({email:$("email").value.trim(),password:$("password").value,firebaseApiKey:$("ffbClientKey").value.trim()});saveLocal(ffbEmailKey,$("email").value.trim());try{localStorage.setItem(ffbConfigKey,$("ffbClientKey").value.trim());}catch{}$("auth").textContent="Connecté";$("ffbClientKey").value="";$("loginDialog").close();message("Connexion FFB réussie.");}catch(e){$("loginStatus").textContent=e.message||"Échec de connexion";}finally{$("password").value="";$("connect").disabled=false;busy=false;}};
 $("disconnect").onclick=()=>{if(busy||unlocking)return;forgetFfbSession();api=null;$("auth").textContent="Non connecté";$("password").value="";message("Session locale fermée.");};
 $("session").onchange=()=>{$("sessionId").value=discovered.get(Number($("session").value))??"";};
 async function refreshSessions(client){
@@ -895,7 +896,7 @@ async function activateAdmin(token,{persist=false}={}){
   publisher=candidate;++publicLoad;
   $("manageDialog").close();updateAdminButtons();
   message("Gestion activée.");
-  if(!api){$("quickUpdate").disabled=true;try{await restoreFfb();}finally{$("quickUpdate").disabled=false;}}
+  // FFB authentication is a separate, explicit action.
  }catch(e){
   candidate?.close();if(publisher===candidate)publisher=null;if([401,403,404].includes(e.status)){rememberAdminToken("");}
   $("manageStatus").textContent=e.message||"Impossible de vérifier le token.";updateAdminButtons();
@@ -910,18 +911,17 @@ $("manageForget").onclick=async()=>{if(unlocking||busy)return;rememberAdminToken
 document.addEventListener?.("keydown",e=>{if(e.ctrlKey&&e.altKey&&e.code==="KeyG"){e.preventDefault();showTokenDialog();}});
 $("manageClose").onclick=async()=>{
  if(!publisher||busy||unlocking)return;
- if(savedAdminToken){warmPublisher?.close();warmPublisher=publisher;}else{publisher.close();api=null;}
+ if(savedAdminToken){warmPublisher?.close();warmPublisher=publisher;}else{publisher.close();}
+ api=null;forgetFfbSession();$("auth").textContent="Non connecté";
  publisher=null;$("ffbClientKey").value="";$("password").value="";$("raw").value="";$("previewOutput").textContent="Aucun aperçu.";$("message").textContent="";
- updateAdminButtons();
+ showPublic(publishedCache);updateAdminButtons();
 };
 updateSchemaStatus();
 sportUI=createSportUI({document,storage:localStorage,getState:()=>({state,result,history,detailMap,publisher}),openPair,render,pairDisplay,statuses});
 raceUI=createRaceUI({document,storage:localStorage,getState:()=>({state,result,history,detailMap,publisher}),openPair});
 async function initializeAdmin(){
  await loadPublic();
- if(!savedAdminToken)return;
- try{const check=await connectPublisher(savedAdminToken);warmPublisher=check;adminVerified=true;updateAdminButtons();}
- catch(e){if([401,403,404].includes(e.status))rememberAdminToken("");updateAdminButtons();}
+ // No token verification before a deliberate administrator action.
 }
 initializeAdmin();
 </script></body></html>
